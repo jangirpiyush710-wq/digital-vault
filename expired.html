@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room Expired — ZeroLogin (zerologin.in)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="brand" aria-label="ZeroLogin Home">
+        <img src="assets/images/zerologin-mark.svg" alt="" class="brand__logo" width="34" height="34">
+        <span>ZeroLogin</span>
+        <span class="brand__badge">zerologin.in</span>
+      </a>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false">☼</button>
+        <a href="index.html" class="btn btn--ghost btn--sm">Home</a>
+        <a href="create.html" class="btn btn--primary btn--sm">Create Room</a>
+      </div>
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation">
+    <ul class="mobile-menu__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="create.html">Create Room</a></li>
+    </ul>
+  </div>
+
+  <main id="main-content" class="section" style="display: flex; align-items: center;">
+    <div class="container container--narrow">
+      <div class="card card--glass animate-fade-up" style="text-align: center; padding: 3rem 2rem;">
+        <div class="icon-box" style="width: 64px; height: 64px; margin: 0 auto 1.5rem; background: var(--status-danger-bg); border-color: rgba(239, 68, 68, 0.35); color: #fca5a5;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+
+        <span id="expired-badge" class="badge badge--danger" style="margin-bottom: 1rem;">Room Unavailable</span>
+        <h1 id="expired-heading" class="section-title">Time's Up. This Room Has Expired.</h1>
+        <p id="expired-desc" class="section-subtitle" style="max-width: 520px; margin: 0 auto 2rem;">
+          This temporary sharing space is no longer available. Database records and stored files are scheduled for automatic permanent deletion within 24 hours.
+        </p>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;">
+          <a href="create.html" class="btn btn--primary btn--lg">Create a New Room</a>
+          <a href="index.html" class="btn btn--secondary btn--lg">Back to Home</a>
+        </div>
+      </div>
+      <aside class="ad-container ad-container--banner hidden" data-adsense-slot="expiredCenterDisplay" data-adsense-type="display" aria-label="Advertisement" aria-hidden="true"></aside>
+      <aside class="ad-container ad-container--multiplex hidden" data-adsense-slot="expiredBottomMultiplex" data-adsense-type="multiplex" aria-label="Sponsored recommendations" aria-hidden="true"></aside>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initApp } from './assets/js/app.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initApp();
+      const params = new URLSearchParams(window.location.search);
+      const reason = params.get('reason');
+      const room = params.get('room');
+      const badge = document.getElementById('expired-badge');
+      const heading = document.getElementById('expired-heading');
+      const desc = document.getElementById('expired-desc');
+
+      if (reason === 'deleted') {
+        badge.textContent = 'Room Deleted';
+        heading.textContent = 'Room Deleted by Owner.';
+        desc.textContent = `The ZeroLogin room${room ? ` "${room}"` : ''} was deleted by its owner. All database records and files are queued for permanent purge within 24 hours.`;
+      } else if (reason === 'not_found' || reason === 'invalid') {
+        badge.textContent = 'Room Not Found';
+        heading.textContent = "Time's Up. This Room Has Expired.";
+        desc.textContent = 'This temporary sharing space is no longer available. Database records and files automatically purge within 24 hours of expiration.';
+      }
+    });
+  </script>
+</body>
+</html>

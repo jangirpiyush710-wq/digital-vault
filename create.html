@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Room — ZeroLogin (zerologin.in)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="brand" aria-label="ZeroLogin Home">
+        <img src="assets/images/zerologin-mark.svg" alt="" class="brand__logo" width="34" height="34">
+        <span>ZeroLogin</span>
+        <span class="brand__badge">zerologin.in</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#how-it-works">How It Works</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false">☼</button>
+        <a href="create.html" class="btn btn--primary btn--sm" aria-current="page">Create Room</a>
+      </div>
+
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation">
+    <ul class="mobile-menu__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#features">Features</a></li>
+      <li><a href="index.html#how-it-works">How It Works</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+    </ul>
+    <a href="create.html" class="btn btn--primary btn--full">Create Room</a>
+  </div>
+
+  <main id="main-content" class="section">
+    <div class="container container--narrow">
+      <div class="section-header animate-fade-up" style="margin-bottom: 2rem;">
+        <span class="section-eyebrow">New Temporary Room</span>
+        <h1 class="section-title">Create Your ZeroLogin Room</h1>
+        <p class="section-subtitle">Configure a unique zerologin.in room name, optional password, and automatic expiration timer.</p>
+      </div>
+
+      <aside class="ad-container ad-container--banner hidden" data-adsense-slot="createTopBanner" data-adsense-type="display" aria-label="Advertisement" aria-hidden="true"></aside>
+
+      <div class="card card--glass animate-fade-up">
+        <form id="create-vault-form" novalidate>
+          <div class="form-group">
+            <label for="room-name" class="form-label">
+              <span>Room Name <span style="color: var(--status-danger);">*</span></span>
+              <span style="font-size: 0.78rem; color: var(--text-muted); font-weight: 400;">3–30 characters (letters, numbers, hyphens)</span>
+            </label>
+            <input
+              type="text"
+              id="room-name"
+              name="roomName"
+              class="input"
+              placeholder="Enter your unique room name"
+              autocomplete="off"
+              minlength="3"
+              maxlength="30"
+              required
+            >
+            <div class="route-preview" aria-live="polite">
+              <span>Room URL:</span>
+              <strong id="route-preview">zerologin.in/your-page-name</strong>
+            </div>
+            <p id="room-name-status" class="validation-msg hidden" aria-live="polite"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="vault-password" class="form-label">
+              <span>Protect Your Room (Optional)</span>
+              <span style="font-size: 0.78rem; color: var(--text-muted); font-weight: 400;">Leave blank for open access (can add later)</span>
+            </label>
+            <div class="input-wrapper">
+              <input
+                type="password"
+                id="vault-password"
+                name="password"
+                class="input input--with-toggle"
+                placeholder="Enter a password"
+                autocomplete="new-password"
+              >
+              <button type="button" id="toggle-password" class="input-toggle" aria-label="Show password" aria-pressed="false">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <p class="form-hint">
+              Passwords are hashed with SHA-256 + random salt. When a password is set, only the room owner can delete the room.
+            </p>
+          </div>
+
+          <div class="form-group">
+            <span class="form-label">Expiration Time</span>
+            <div class="duration-grid" role="radiogroup" aria-label="Room expiration duration">
+              <label class="duration-option"><input type="radio" name="expiration" value="10"><span class="duration-card"><span class="duration-card__value">10</span><span class="duration-card__label">MIN</span></span></label>
+              <label class="duration-option"><input type="radio" name="expiration" value="30"><span class="duration-card"><span class="duration-card__value">30</span><span class="duration-card__label">MIN</span></span></label>
+              <label class="duration-option"><input type="radio" name="expiration" value="60" checked><span class="duration-card"><span class="duration-card__value">1</span><span class="duration-card__label">HOUR</span></span></label>
+              <label class="duration-option"><input type="radio" name="expiration" value="120"><span class="duration-card"><span class="duration-card__value">2</span><span class="duration-card__label">HOURS</span></span></label>
+              <label class="duration-option"><input type="radio" name="expiration" value="300"><span class="duration-card"><span class="duration-card__value">5</span><span class="duration-card__label">HOURS</span></span></label>
+            </div>
+            <p class="form-hint">Countdown starts immediately. Database records &amp; files auto-purge 24 hours after expiration or deletion.</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="edit-lock"><span>Enable edit lock</span></label>
+            <label style="display:flex;gap:.65rem;align-items:flex-start;color:var(--text-secondary);font-size:.88rem;">
+              <input id="edit-lock" type="checkbox" style="margin-top:.25rem;accent-color:#10b981;">
+              <span>Visitors can view, copy and download, but cannot upload or change content.</span>
+            </label>
+          </div>
+
+          <button type="submit" id="create-submit-btn" class="btn btn--primary btn--lg btn--full">
+            Create My Room
+          </button>
+        </form>
+      </div>
+      <aside class="ad-container ad-container--multiplex hidden" data-adsense-slot="createBottomMultiplex" data-adsense-type="multiplex" aria-label="Sponsored recommendations" aria-hidden="true"></aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__bottom" style="border-top: none; padding-top: 0;">
+        <span>&copy; 2026 ZeroLogin — zerologin.in</span>
+        <span><a href="index.html">Back to Home</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/app.js"></script>
+  <script type="module" src="assets/js/create.js"></script>
+</body>
+</html>

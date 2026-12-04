@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room — ZeroLogin (zerologin.in)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="brand" aria-label="ZeroLogin Home">
+        <img src="assets/images/zerologin-mark.svg" alt="" class="brand__logo" width="34" height="34">
+        <span>ZeroLogin</span>
+        <span class="brand__badge">zerologin.in</span>
+      </a>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false">☼</button>
+        <span id="room-role-badge" class="badge badge--neutral">Visitor Access</span>
+        <a href="create.html" class="btn btn--secondary btn--sm">New Room</a>
+      </div>
+
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation">
+    <ul class="mobile-menu__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#features">Features</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+    </ul>
+    <a href="create.html" class="btn btn--primary btn--full">Create New Room</a>
+  </div>
+
+  <main id="main-content" class="section" style="padding-top: 2rem;">
+    <div class="container">
+      <!-- Room Header Bar -->
+      <div class="room-header-bar animate-fade-up">
+        <div class="room-title-wrap">
+          <h1 id="room-name-display" class="room-title">Loading...</h1>
+          <span class="badge badge--active"><span class="status-dot status-dot--pulse"></span>Active</span>
+        </div>
+        <div class="badge badge--info" id="header-remaining-time">--:-- left</div>
+      </div>
+
+      <!-- Large Countdown Timer -->
+      <section id="countdown-banner" class="countdown-banner animate-fade-up" aria-label="Room expiration countdown">
+        <div class="countdown-banner__eyebrow">ROOM EXPIRES IN</div>
+        <div id="countdown-display" class="countdown-banner__time" aria-live="off">--:--</div>
+      </section>
+
+      <!-- Password Gate -->
+      <section id="password-gate" class="card container--narrow hidden animate-fade-up" style="margin: 0 auto;" aria-label="Password verification">
+        <h2 class="step-card__title" style="font-size: 1.35rem;">Password Required</h2>
+        <p class="section-subtitle" style="margin-bottom: 1.5rem;">
+          The ZeroLogin room <strong id="gate-room-name"></strong> is protected. Enter the room password to view its contents.
+        </p>
+
+        <form id="password-gate-form" novalidate>
+          <div class="form-group">
+            <label for="gate-password" class="form-label">Room Password</label>
+            <div class="input-wrapper">
+              <input type="password" id="gate-password" class="input input--with-toggle" placeholder="Enter room password" required>
+              <button type="button" id="gate-toggle-password" class="input-toggle" aria-label="Show password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <p id="gate-error" class="validation-msg validation-msg--error hidden" role="alert"></p>
+          </div>
+          <button type="submit" class="btn btn--primary btn--lg btn--full">Unlock Room</button>
+        </form>
+      </section>
+
+      <!-- Main Room Workspace -->
+      <div id="room-workspace" class="room-layout hidden animate-fade-up">
+        <!-- Left Column: Upload & Files -->
+        <div>
+          <section class="card" aria-label="Share files or write text">
+            <div class="mode-tabs" role="tablist" aria-label="Choose what to add to your room">
+              <button type="button" id="tab-upload-files" class="mode-tab is-active" role="tab" aria-selected="true" aria-controls="panel-upload-files">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Upload Any File
+              </button>
+              <button type="button" id="tab-write-text" class="mode-tab" role="tab" aria-selected="false" aria-controls="panel-write-text">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                Write Text
+              </button>
+            </div>
+
+            <div id="panel-upload-files" role="tabpanel" aria-labelledby="tab-upload-files">
+              <div id="upload-dropzone" class="dropzone" role="button" tabindex="0" aria-label="Drop your files here or browse your device">
+                <div class="dropzone__icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </div>
+                <h2 class="dropzone__title">Drop your files here</h2>
+                <p class="dropzone__subtitle">or browse your device — upload any file type</p>
+                <button type="button" id="browse-files-btn" class="btn btn--primary btn--sm">Select Files</button>
+                <p id="upload-limits-hint" class="dropzone__limits" style="margin-top: 1rem;"></p>
+                <input type="file" id="file-input" class="sr-only" multiple>
+              </div>
+            </div>
+
+            <div id="panel-write-text" class="hidden" role="tabpanel" aria-labelledby="tab-write-text">
+              <form id="write-text-form" class="text-composer" novalidate>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                  <label for="text-note-title" class="form-label">Title (Optional)</label>
+                  <input type="text" id="text-note-title" class="input" placeholder="e.g., Meeting notes or code snippet" maxlength="80">
+                </div>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                  <label for="text-note-content" class="form-label">Write Text</label>
+                  <textarea id="text-note-content" class="textarea" placeholder="Write or paste any text, notes, or links to share in this room..." required></textarea>
+                </div>
+                <button type="submit" id="save-text-btn" class="btn btn--primary btn--full">Save Text to Room</button>
+              </form>
+            </div>
+
+            <div id="upload-progress-box" class="upload-progress hidden" aria-live="polite">
+              <div id="upload-progress-label" style="font-size: 0.86rem; font-weight: 500;">Uploading...</div>
+              <div class="progress-bar">
+                <div id="upload-progress-fill" class="progress-bar__fill" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <div class="stats-strip" aria-label="Room storage statistics">
+              <div class="stat-box">
+                <div class="stat-box__label">Total Files</div>
+                <div id="stat-total-files" class="stat-box__value">0 / 5</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-box__label">Storage Used</div>
+                <div id="stat-used-storage" class="stat-box__value">0 B</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-box__label">Remaining Storage</div>
+                <div id="stat-remaining-storage" class="stat-box__value">100 MB</div>
+              </div>
+            </div>
+
+            <h2 class="step-card__title" style="margin-bottom: 1rem;">Room Contents (Files &amp; Text)</h2>
+            <div id="files-list" class="files-list" aria-live="polite"></div>
+          </section>
+
+          <aside class="ad-container ad-container--in-feed hidden" data-adsense-slot="roomContentMid" data-adsense-type="in-feed" aria-label="Advertisement" aria-hidden="true"></aside>
+        </div>
+
+        <!-- Right Column: Sharing & Owner Management -->
+        <aside style="display: flex; flex-direction: column; gap: 1.5rem;">
+          <section class="card" aria-label="Share your ZeroLogin room">
+            <h2 class="step-card__title">Share Your Room</h2>
+            <p class="step-card__desc">Share this link or QR code to collaborate across devices.</p>
+
+            <div class="copy-field">
+              <label for="share-link-input" class="sr-only">Public Room Link</label>
+              <input type="text" id="share-link-input" class="input" readonly>
+              <button type="button" id="copy-link-btn" class="btn btn--primary btn--sm">Copy Link</button>
+            </div>
+
+            <button type="button" id="web-share-btn" class="btn btn--secondary btn--full">Share via Device</button>
+
+            <div id="qr-code-container" class="qr-box"></div>
+
+            <div class="prototype-notice">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <div>
+                <strong>24h Auto-Purge Policy:</strong> When this room expires or is deleted by the owner, its database records are automatically purged within 24 hours.
+              </div>
+            </div>
+          </section>
+
+          <!-- Owner Management Panel (Visible ONLY with valid owner token) -->
+          <section id="owner-management-panel" class="card hidden" style="border-color: rgba(229, 169, 60, 0.35);" aria-label="Owner management controls">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+              <h2 class="step-card__title" style="margin-bottom: 0;">Owner Management</h2>
+              <span class="badge badge--info">Owner Only</span>
+            </div>
+            <p class="step-card__desc" style="margin-bottom: 1rem;">
+              Only visible via your private owner link. Visitors cannot see or delete this room.
+            </p>
+
+            <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 1.25rem; background: var(--bg-secondary); padding: 0.85rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+              <div><strong>Created:</strong> <span id="owner-meta-created">-</span></div>
+              <div><strong>Expires:</strong> <span id="owner-meta-expires">-</span></div>
+              <div><strong>Security:</strong> <span id="owner-meta-security">-</span></div>
+            </div>
+
+            <!-- Add Password if not set -->
+            <div id="add-password-section" class="hidden" style="margin-bottom: 1.25rem; padding: 0.9rem; border-radius: var(--radius-md); border: 1px solid rgba(16, 185, 129, 0.3); background: rgba(16, 185, 129, 0.08);">
+              <div style="font-size: 0.86rem; font-weight: 600; margin-bottom: 0.5rem;">Add Room Password</div>
+              <p style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 0.7rem;">No password is set yet. Add one now to lock visitor access and require password verification on delete.</p>
+              <form id="add-password-form" novalidate style="display: flex; flex-direction: column; gap: 0.55rem;">
+                <div class="input-wrapper">
+                  <input type="password" id="new-room-password" class="input input--with-toggle" placeholder="New password (min 3 chars)" minlength="3" required>
+                  <button type="button" id="toggle-new-room-password" class="input-toggle" aria-label="Show password">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <button type="submit" class="btn btn--primary btn--sm btn--full">Set Room Password</button>
+              </form>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 0.6rem;">
+              <button type="button" id="copy-public-link-owner-btn" class="btn btn--secondary btn--full">Copy Public Visitor Link</button>
+              <button type="button" id="copy-owner-link-btn" class="btn btn--ghost btn--full">Copy Private Owner Link</button>
+              <button type="button" id="delete-vault-btn" class="btn btn--danger btn--full">Delete Complete Room</button>
+            </div>
+          </section>
+          <aside class="ad-container ad-container--sidebar hidden" data-adsense-slot="roomSidebarTop" data-adsense-type="display" aria-label="Advertisement" aria-hidden="true"></aside>
+        </aside>
+      </div>
+
+      <aside class="ad-container ad-container--room ad-container--multiplex hidden" data-adsense-slot="roomBottom" data-adsense-type="multiplex" aria-label="Sponsored recommendations" aria-hidden="true"></aside>
+    </div>
+  </main>
+
+  <script type="module" src="assets/js/app.js"></script>
+  <script type="module" src="assets/js/room.js"></script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0d10">
+  <title>ZeroLogin — Share anything. Anywhere. | zerologin.in</title>
+  <meta name="description" content="Share notes and files instantly with ZeroLogin (zerologin.in). No account or app required. Auto-expires and auto-purges in 24 hours.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/modern-home.css">
+</head>
+<body class="modern-home">
+  <div class="cursor-aura" id="cursor-aura" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="modern-nav">
+    <div class="modern-shell nav-inner">
+      <a class="modern-brand" href="index.html" aria-label="ZeroLogin home">
+        <span class="brand-cloud">Z</span><span>ZeroLogin</span>
+      </a>
+      <nav class="modern-links" aria-label="Main navigation">
+        <a class="active" href="index.html">Home</a>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-right">
+        <span class="free-pill"><i></i> 100% Free</span>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false">☼</button>
+      </div>
+      <button class="mobile-nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="hamburger-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-nav-backdrop" id="mobile-nav-backdrop" aria-hidden="true"></div>
+  <nav class="modern-mobile-menu" id="mobile-menu" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="modern-mobile-menu__inner">
+      <a href="index.html">Home</a>
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="modern-hero">
+      <div class="hero-glow hero-glow-one"></div><div class="hero-glow hero-glow-two"></div>
+      <div class="modern-shell hero-grid">
+        <div class="hero-copy animate-fade-up">
+          <h1>Share anything.<br><span>Anywhere.</span></h1>
+          <p class="hero-lead">No accounts. No downloads. Just instant temporary sharing on <strong>zerologin.in</strong> with automatic expiration.</p>
+
+          <section class="tutorial-card" aria-label="ZeroLogin tutorial video">
+            <div class="tutorial-head"><span><b class="youtube-mark">▶</b> Tutorial video</span><small>1 MIN</small></div>
+            <div class="tutorial-video">
+              <video id="tutorial-video" controls playsinline preload="metadata">
+                <source src="tutorial.mp4" type="video/mp4">
+                <source src="tutorial.webm" type="video/webm">
+                Your browser does not support local video playback.
+              </video>
+              <div class="video-placeholder"><span class="play-symbol">▶</span><strong>See how easy sharing can be</strong><small>ZeroLogin instant room walkthrough</small></div>
+            </div>
+            <p class="tutorial-caption">🎯 Watch the tutorial and get started in seconds.</p>
+          </section>
+        </div>
+
+        <div class="hero-art" id="hero-parallax-stage" aria-hidden="true">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <div class="floating-file file-doc">▤</div><div class="floating-file file-pdf">PDF</div><div class="floating-file file-img">▧</div><div class="floating-file file-zip">↧</div>
+          <div class="cloud-upload"><span>↑</span></div>
+          <div class="chain-link">↗</div>
+          <div class="device-row"><div class="device laptop"><div class="device-screen">Z</div></div><div class="device tablet"><div class="device-screen">Z</div></div><div class="device phone"><div class="device-screen">Z</div></div></div>
+        </div>
+
+        <section class="create-panel animate-fade-up" id="create-space-panel" aria-label="Create your sharing space">
+          <div class="create-panel-heading"><span class="rocket">🚀</span><h2>Create your sharing space</h2></div>
+          <p class="panel-subtitle">Choose a unique page name to get started.</p>
+          <form id="create-vault-form" novalidate>
+            <div class="domain-entry">
+              <div class="domain-input-wrap">
+                <span class="domain-prefix">🔗 zerologin.in/</span>
+                <input id="room-name" name="roomName" type="text" placeholder="your-page-name" minlength="3" maxlength="30" autocomplete="off" required aria-label="Choose a page name">
+              </div>
+              <button type="submit" id="create-submit-btn" class="create-button magnetic-glow-btn">Create <span>→</span></button>
+            </div>
+            <div class="route-preview"><span>Your page:</span> <strong id="route-preview">zerologin.in/your-page-name</strong></div>
+            <p id="room-name-status" class="validation-msg hidden" aria-live="polite"></p>
+
+            <div class="expiry-callout"><span class="expiry-icon">◷</span><div><strong>Temporary sharing</strong><small>Your content expires automatically &amp; purges in 24h.</small></div></div>
+            <div class="expiry-label">Set expiry time:</div>
+            <div class="expiry-options" role="radiogroup" aria-label="Expiry time">
+              <label><input type="radio" name="expiration" value="10"><span>10m</span></label>
+              <label><input type="radio" name="expiration" value="30"><span>30m</span></label>
+              <label><input type="radio" name="expiration" value="60" checked><span>1h</span></label>
+              <label><input type="radio" name="expiration" value="120"><span>2h</span></label>
+              <label><input type="radio" name="expiration" value="300"><span>5h</span></label>
+            </div>
+
+            <details class="optional-settings">
+              <summary>Optional access settings <span>＋</span></summary>
+              <div class="optional-fields">
+                <label class="mini-label" for="vault-password">Password protection</label>
+                <div class="password-entry"><input id="vault-password" type="password" placeholder="Add a password (optional)" autocomplete="new-password"><button id="toggle-password" type="button" aria-label="Show password">◉</button></div>
+                <label class="lock-choice"><input id="edit-lock" type="checkbox"><span><b>Enable edit lock</b><small>Visitors can view and download, but cannot change content.</small></span></label>
+              </div>
+            </details>
+            <div class="no-login-note"><span>⚡</span> No login required</div>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <div class="modern-shell ad-slot-wrap">
+      <aside class="ad-container ad-container--banner hidden" data-adsense-slot="homepageHeroBanner" data-adsense-type="display" aria-label="Advertisement" aria-hidden="true"></aside>
+    </div>
+
+    <section class="feature-strip" id="features">
+      <div class="modern-shell feature-grid">
+        <article class="feature-tile reveal-on-scroll"><div class="feature-icon blue">▣</div><h3>Works on any device</h3><p>Phone, laptop, tablet — any OS, any browser.</p></article>
+        <article class="feature-tile reveal-on-scroll reveal-delay-1"><div class="feature-icon mint">▤</div><h3>Text + files together</h3><p>Paste notes and upload up to 5 files (20MB each).</p></article>
+        <article class="feature-tile reveal-on-scroll reveal-delay-2"><div class="feature-icon amber">◷</div><h3>Auto expiry &amp; 24h purge</h3><p>Set expiry (10m–5h) with automatic 24h cleanup.</p></article>
+        <article class="feature-tile reveal-on-scroll reveal-delay-3"><div class="feature-icon violet">♙</div><h3>Password protect</h3><p>Set at creation or add later; owner-only delete.</p></article>
+        <article class="feature-tile reveal-on-scroll reveal-delay-4"><div class="feature-icon green">⬡</div><h3>Edit lock</h3><p>Make your page read-only whenever you need.</p></article>
+        <article class="feature-tile reveal-on-scroll reveal-delay-5"><div class="feature-icon pink">♧</div><h3>Instant cloud rooms</h3><p>Fast, zero-signup sharing with automatic self-destruct.</p></article>
+      </div>
+    </section>
+
+    <div class="modern-shell ad-slot-wrap">
+      <aside class="ad-container ad-container--banner hidden" data-adsense-slot="homepageMidDisplay" data-adsense-type="display" aria-label="Advertisement" aria-hidden="true"></aside>
+    </div>
+
+    <section class="how-section" id="how-it-works">
+      <div class="modern-shell">
+        <div class="section-intro reveal-on-scroll"><span>MADE SIMPLE</span><h2>Sharing in three easy steps</h2><p>No signup flows. No complicated setup. Just share.</p></div>
+        <div class="steps-grid">
+          <article class="reveal-on-scroll"><b>01</b><div class="step-emoji">✍️</div><h3>Choose a page name</h3><p>Pick a unique zerologin.in name and set how long your space should stay active.</p></article>
+          <article class="reveal-on-scroll reveal-delay-1"><b>02</b><div class="step-emoji">📁</div><h3>Add and share</h3><p>Put your notes and up to 5 files together, then share one simple link or QR code.</p></article>
+          <article class="reveal-on-scroll reveal-delay-2"><b>03</b><div class="step-emoji">⏱️</div><h3>Auto-expires &amp; purges</h3><p>When time runs out or the owner deletes the room, all records and files are permanently wiped in 24h.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <div class="modern-shell ad-slot-wrap">
+      <aside class="ad-container ad-container--in-feed hidden" data-adsense-slot="homepageInFeed" data-adsense-type="in-feed" aria-label="Advertisement" aria-hidden="true"></aside>
+    </div>
+
+    <section class="faq-section" id="faq">
+      <div class="modern-shell">
+        <div class="section-intro reveal-on-scroll"><span>GOT QUESTIONS?</span><h2>Frequently asked questions</h2></div>
+        <div class="faq-grid" id="faq-accordion" role="list">
+          <article class="faq-card reveal-on-scroll" data-faq-index="0" role="listitem">
+            <button class="faq-question" type="button" id="faq-btn-0" aria-expanded="false" aria-controls="faq-panel-0">
+              <span>Do I need an account?</span>
+              <span class="faq-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="faq-answer-wrap" id="faq-panel-0" role="region" aria-labelledby="faq-btn-0" aria-hidden="true">
+              <div class="faq-answer-inner">
+                <p>No account, email, or registration is required to create or open a ZeroLogin room.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-card reveal-on-scroll reveal-delay-1" data-faq-index="1" role="listitem">
+            <button class="faq-question" type="button" id="faq-btn-1" aria-expanded="false" aria-controls="faq-panel-1">
+              <span>Can I share text and files together?</span>
+              <span class="faq-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="faq-answer-wrap" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1" aria-hidden="true">
+              <div class="faq-answer-inner">
+                <p>Yes. A ZeroLogin room supports text notes and up to 5 uploaded files (20 MB each) in the same space.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-card reveal-on-scroll reveal-delay-1" data-faq-index="2" role="listitem">
+            <button class="faq-question" type="button" id="faq-btn-2" aria-expanded="false" aria-controls="faq-panel-2">
+              <span>How long does a room last?</span>
+              <span class="faq-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="faq-answer-wrap" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2" aria-hidden="true">
+              <div class="faq-answer-inner">
+                <p>Choose 10 minutes, 30 minutes, 1 hour, 2 hours, or 5 hours. All room records and files purge automatically 24 hours after expiry or deletion.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-card reveal-on-scroll reveal-delay-2" data-faq-index="3" role="listitem">
+            <button class="faq-question" type="button" id="faq-btn-3" aria-expanded="false" aria-controls="faq-panel-3">
+              <span>Can I add a password later?</span>
+              <span class="faq-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="faq-answer-wrap" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3" aria-hidden="true">
+              <div class="faq-answer-inner">
+                <p>Yes. If no password was set on creation, the room owner can add a password anytime from the room management panel.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-card reveal-on-scroll reveal-delay-2" data-faq-index="4" role="listitem">
+            <button class="faq-question" type="button" id="faq-btn-4" aria-expanded="false" aria-controls="faq-panel-4">
+              <span>Who can delete a password-protected room?</span>
+              <span class="faq-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="faq-answer-wrap" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4" aria-hidden="true">
+              <div class="faq-answer-inner">
+                <p>Only the room owner can delete a room, and if a password is set, password verification is required before deletion.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-card reveal-on-scroll reveal-delay-3" data-faq-index="5" role="listitem">
+            <button class="faq-question" type="button" id="faq-btn-5" aria-expanded="false" aria-controls="faq-panel-5">
+              <span>How does 24-hour automatic deletion work?</span>
+              <span class="faq-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="faq-answer-wrap" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5" aria-hidden="true">
+              <div class="faq-answer-inner">
+                <p>Once your room timer ends or you manually delete the room, access closes immediately and our automated cleanup schedule permanently erases all stored files and records within 24 hours.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="modern-shell ad-slot-wrap">
+      <aside class="ad-container ad-container--in-article hidden" data-adsense-slot="homepageInArticle" data-adsense-type="in-article" aria-label="Advertisement" aria-hidden="true"></aside>
+    </div>
+
+    <section class="free-banner reveal-on-scroll"><div class="modern-shell free-banner-inner"><span class="gift">🎁</span><div><strong>Simple. Fast. Free.</strong><p>ZeroLogin (zerologin.in) is free to use. No premium plan. No account required.</p></div><div class="banner-divider"></div><p class="banner-message">Share your ideas, notes, files and more — all in one place. 💜</p><span class="free-stamp">✦ FREE FOR EVERYONE</span></div></section>
+    <div class="modern-shell ad-slot-wrap">
+      <aside class="ad-container ad-container--multiplex hidden" data-adsense-slot="homepageMultiplex" data-adsense-type="multiplex" aria-label="Sponsored recommendations" aria-hidden="true"></aside>
+    </div>
+  </main>
+
+  <footer class="modern-footer">
+    <div class="modern-shell footer-inner">
+      <a class="modern-brand" href="index.html"><span class="brand-cloud">Z</span><span>ZeroLogin</span></a>
+      <span>© 2026 ZeroLogin (zerologin.in). All rights reserved.</span>
+      <div><a href="#" data-modal-key="privacy">Privacy</a><a href="#" data-modal-key="terms">Terms</a><a href="#" data-modal-key="contact">Contact</a></div>
+    </div>
+  </footer>
+  <script type="module" src="assets/js/app.js"></script>
+  <script type="module" src="assets/js/create.js"></script>
+  <script type="module" src="assets/js/home.js"></script>
+</body>
+</html>
